@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "484023054134",
+    "project_id": "project-2-f200d",
+    "storage_bucket": "project-2-f200d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:484023054134:android:8692edd53f8e4e18f10d97",
+        "android_client_info": {
+          "package_name": "com.example.mentalzen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYKc-lZyOrmOgoEDuCsS2qKgMGJDRvqBU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:484023054134:android:dca81802a989cf65f10d97",
+        "android_client_info": {
+          "package_name": "com.example.proj2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYKc-lZyOrmOgoEDuCsS2qKgMGJDRvqBU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
