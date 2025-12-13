@@ -12,18 +12,29 @@ import 'journal_page.dart';
 import 'reminders_page.dart';
 import 'resources_page.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'notifi_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+
+
+final NotificationService _notificationService = NotificationService();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  // Initialize local notifications
+  await _notificationService.initNotification();
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   runApp(const MentalZenApp());
 }
+
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
@@ -38,19 +49,18 @@ class MentalZenApp extends StatelessWidget {
     return MaterialApp(
       title: 'Mental Zen',
       debugShowCheckedModeBanner: false,
-      // You can customize your theme however you like
       theme: ThemeData(brightness: Brightness.dark, useMaterial3: true),
 
-      // Start at MainPage (the auth gate), not LoginPage
+      // Start at MainPage
       initialRoute: '/',
       routes: {
         '/': (_) => const MainPage(),
 
-        // Auth
+        // Authentification
         '/login': (_) => const LoginPage(),
         '/signup': (_) => const SignupPage(),
 
-        // App content
+        // Home and other pages
         '/home': (_) => const HomePage(),
         '/mood': (_) => const MoodPage(),
         '/insights': (_) => const InsightsPage(),

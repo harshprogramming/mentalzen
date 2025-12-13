@@ -26,7 +26,7 @@ class _MainPageState extends State<MainPage> {
   void initializeNotifications() async {
     FirebaseMessaging messaging = FirebaseMessaging.instance;
 
-    // Request permission
+    // Request forpermission
     NotificationSettings settings = await messaging.requestPermission(
       alert: true,
       badge: true,
@@ -35,11 +35,11 @@ class _MainPageState extends State<MainPage> {
 
     print("Permission granted: ${settings.authorizationStatus}");
 
-    // Get Token
+    // Get FCM Token
     String? token = await messaging.getToken();
     print("FCM Token: $token");
 
-    // Initialize Local Notifications (for Android Foreground)
+    // Initialize Local Notifications 
     const AndroidInitializationSettings androidSettings =
         AndroidInitializationSettings(
           '@mipmap/ic_launcher',
@@ -55,7 +55,7 @@ class _MainPageState extends State<MainPage> {
     await _localNotifications.initialize(
       initSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) {
-        // Handle local notification tap
+        // Handle local notification taps
         print("Local Notification Tapped: ${response.payload}");
       },
     );
@@ -83,8 +83,8 @@ class _MainPageState extends State<MainPage> {
   Future<void> _showLocalNotification(RemoteMessage message) async {
     const AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
-          'high_importance_channel', // id
-          'High Importance Notifications', // title
+          'high_importance_channel', 
+          'High Importance Notifications', 
           importance: Importance.max,
           priority: Priority.high,
         );
@@ -104,22 +104,20 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<User?>(
-      // This stream emits whenever the auth state changes
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
-        // Still connecting to Firebase/auth
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
 
-        // If we have a user, go to Home
+        // If user is logged stay in the homepage
         if (snapshot.hasData) {
           return const HomePage();
         }
 
-        // Otherwise show Login
+        // Else show Login
         return const LoginPage();
       },
     );

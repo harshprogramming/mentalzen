@@ -43,6 +43,7 @@ class _InsightsPageState extends State<InsightsPage> {
     });
   }
 
+
   Future<MoodModel?> getMoodByDate(DateTime date) async {
     try {
       final user = FirebaseAuth.instance.currentUser;
@@ -50,7 +51,6 @@ class _InsightsPageState extends State<InsightsPage> {
 
       final db = FirebaseFirestore.instance;
 
-      // Your doc ID pattern
       var docId = "${DateFormat('ddMMyyyy').format(date)}${user.uid}";
 
       final doc = await db.collection("mood").doc(docId).get();
@@ -141,7 +141,7 @@ class _InsightsPageState extends State<InsightsPage> {
   }
 }
 
-/// Simple model for mood advice
+// Mood advice data class
 class _MoodAdvice {
   final String summaryTitle;
   final String summaryBody;
@@ -154,7 +154,7 @@ class _MoodAdvice {
   });
 }
 
-/// Returns advice text depending on the mood string.
+// Returns advice depending on the mood logged.
 _MoodAdvice _getAdviceForMood(String? mood) {
   switch (mood) {
     case 'Happy':
@@ -237,7 +237,7 @@ _MoodAdvice _getAdviceForMood(String? mood) {
   }
 }
 
-/// Simple card widget for the summary section
+// Summary widget
 class _InsightCard extends StatelessWidget {
   final String title;
   final String body;
@@ -268,7 +268,7 @@ class _InsightCard extends StatelessWidget {
   }
 }
 
-/// Bullet-style row for suggestions
+// Suggestions
 class _SuggestionRow extends StatelessWidget {
   final String text;
 

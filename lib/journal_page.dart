@@ -91,7 +91,7 @@ class _JournalPageState extends State<JournalPage> {
 
                     if (!mounted) return;
 
-                    navigator.pop(); // close sheet
+                    navigator.pop(); 
                     messenger.showSnackBar(
                       const SnackBar(content: Text('Journal entry saved')),
                     );
@@ -163,7 +163,7 @@ class _JournalPageState extends State<JournalPage> {
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-          // ✅ Simple query: no orderBy (no index needed)
+          // Entry query for the user
           stream: _journalCollection
               .where('userId', isEqualTo: _user!.uid)
               .snapshots(),
@@ -189,7 +189,7 @@ class _JournalPageState extends State<JournalPage> {
               );
             }
 
-            // ✅ Sort newest → oldest in Dart
+            // Sorts the entries by newest first
             docs.sort((a, b) {
               final aTime =
                   (a.data()['createdAt'] as Timestamp?)?.toDate() ??

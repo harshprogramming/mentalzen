@@ -19,7 +19,7 @@ class _MoodPageState extends State<MoodPage> {
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
 
-  // Dropdown emotions
+  // Dropdown moods
   final List<String> emotions = [
     'Happy',
     'Sad',
@@ -29,7 +29,7 @@ class _MoodPageState extends State<MoodPage> {
     'Relaxed',
   ];
 
-  String _selectedEmotion = 'Happy'; // default emotion
+  String _selectedEmotion = 'Happy'; 
   final TextEditingController _noteCtrl = TextEditingController();
 
   void _saveMood() async {
@@ -45,24 +45,11 @@ class _MoodPageState extends State<MoodPage> {
     );
 
     var docId =
-        "${DateFormat("ddMMyyyy").format(_selectedDay)}${auth.currentUser?.uid}"; //1999-12-09Bxgfhgasdfghasfdhgas
+        "${DateFormat("ddMMyyyy").format(_selectedDay)}${auth.currentUser?.uid}"; 
 
     await db.collection("mood").doc("$docId").set(data.toMap());
-    // final dateString =
-    //     "${_selectedDay.year}-${_selectedDay.month.toString().padLeft(2, '0')}-${_selectedDay.day.toString().padLeft(2, '0')}";
 
-    // final note = _noteCtrl.text.trim();
-
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   SnackBar(
-    //     content: Text(
-    //       "Saved mood: $_selectedEmotion for $dateString"
-    //       "${note.isNotEmpty ? ", note: $note" : ""}",
-    //     ),
-    //   ),
-    // );
-
-    Navigator.pop(context); // return to Home Page
+    Navigator.pop(context);
   }
 
   void _openInsights() {
@@ -90,9 +77,7 @@ class _MoodPageState extends State<MoodPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // -----------------------------------------
-            // CALENDAR
-            // -----------------------------------------
+            // Calender
             const Text(
               "Select a day",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -128,9 +113,7 @@ class _MoodPageState extends State<MoodPage> {
 
             const SizedBox(height: 24),
 
-            // -----------------------------------------
-            // MOOD DROPDOWN
-            // -----------------------------------------
+            // Moods
             const Text(
               "How are you feeling?",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -165,9 +148,7 @@ class _MoodPageState extends State<MoodPage> {
 
             const SizedBox(height: 24),
 
-            // -----------------------------------------
-            // NOTE FIELD
-            // -----------------------------------------
+            // Notes
             const Text(
               "Add a note (optional)",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -186,9 +167,7 @@ class _MoodPageState extends State<MoodPage> {
 
             const SizedBox(height: 24),
 
-            // -----------------------------------------
-            // SAVE BUTTON
-            // -----------------------------------------
+            // Save
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -202,9 +181,7 @@ class _MoodPageState extends State<MoodPage> {
 
             const SizedBox(height: 12),
 
-            // -----------------------------------------
-            // INSIGHTS BUTTON
-            // -----------------------------------------
+            // Insights
             SizedBox(
               width: double.infinity,
               child: OutlinedButton(

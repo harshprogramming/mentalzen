@@ -1,1 +1,41 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"project-2-f200d","appId":"1:484023054134:android:8692edd53f8e4e18f10d97","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"project-2-f200d","appId":"1:484023054134:ios:1bf054ab574aa57df10d97","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"macos":{"default":{"projectId":"project-2-f200d","appId":"1:484023054134:ios:1bf054ab574aa57df10d97","uploadDebugSymbols":false,"fileOutput":"macos/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"project-2-f200d","configurations":{"android":"1:484023054134:android:8692edd53f8e4e18f10d97","ios":"1:484023054134:ios:1bf054ab574aa57df10d97","macos":"1:484023054134:ios:1bf054ab574aa57df10d97","web":"1:484023054134:web:499d4e0bda8328b7f10d97","windows":"1:484023054134:web:195df7ffee1051c5f10d97"}}}}}}
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "project-2-f200d",
+                    "appId": "1:484023054134:android:8692edd53f8e4e18f10d97",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "ios": {
+                "default": {
+                    "projectId": "project-2-f200d",
+                    "appId": "1:484023054134:ios:1bf054ab574aa57df10d97",
+                    "uploadDebugSymbols": false,
+                    "fileOutput": "ios/Runner/GoogleService-Info.plist"
+                }
+            },
+            "macos": {
+                "default": {
+                    "projectId": "project-2-f200d",
+                    "appId": "1:484023054134:ios:1bf054ab574aa57df10d97",
+                    "uploadDebugSymbols": false,
+                    "fileOutput": "macos/Runner/GoogleService-Info.plist"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "project-2-f200d",
+                    "configurations": {
+                        "android": "1:484023054134:android:8692edd53f8e4e18f10d97",
+                        "ios": "1:484023054134:ios:1bf054ab574aa57df10d97",
+                        "macos": "1:484023054134:ios:1bf054ab574aa57df10d97",
+                        "web": "1:484023054134:web:499d4e0bda8328b7f10d97",
+                        "windows": "1:484023054134:web:195df7ffee1051c5f10d97"
+                    }
+                }
+            }
+        }
+    }
+}
